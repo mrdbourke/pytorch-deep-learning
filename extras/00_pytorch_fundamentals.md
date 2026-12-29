@@ -542,7 +542,7 @@ Getting to know which is which can take some time.
 
 Generally if you see `torch.cuda` anywhere, the tensor is being used for GPU (since Nvidia GPUs use a computing toolkit called CUDA).
 
-The most common type (and generally the default) is `torch.float32` or `torch.float`.
+With `dtype=None`, `torch.tensor()` infers the datatype from the input. For example, `torch.tensor([3, 6, 9])` gives `torch.int64`, while `torch.tensor([3.0, 6.0, 9.0])` uses the default floating-point type, initially `torch.float32` (also called `torch.float`).
 
 This is referred to as "32-bit floating point".
 
@@ -572,9 +572,9 @@ Let's see how to create some tensors with specific datatypes. We can do so using
 
 
 ```python
-# Default datatype for tensors is float32
+# Python floats use the default floating-point type
 float_32_tensor = torch.tensor([3.0, 6.0, 9.0],
-                               dtype=None, # defaults to None, which is torch.float32 or whatever datatype is passed
+                               dtype=None, # infer the datatype from the input
                                device=None, # defaults to None, which uses the default tensor type
                                requires_grad=False) # if True, operations perfromed on the tensor are recorded 
 
@@ -1187,7 +1187,7 @@ But there's a fix.
 
 You can change the datatypes of tensors using [`torch.Tensor.type(dtype=None)`](https://pytorch.org/docs/stable/generated/torch.Tensor.type.html) where the `dtype` parameter is the datatype you'd like to use.
 
-First we'll create a tensor and check it's datatype (the default is `torch.float32`).
+First we'll create a tensor with floating-point arguments and check its datatype.
 
 
 ```python
