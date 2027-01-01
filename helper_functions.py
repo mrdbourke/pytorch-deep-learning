@@ -57,9 +57,10 @@ def plot_decision_boundary(model: torch.nn.Module, X: torch.Tensor, y: torch.Ten
     with torch.inference_mode():
         y_logits = model(X_to_pred_on)
 
-    # Test for multi-class or binary and adjust logits to prediction labels
-    if len(torch.unique(y)) > 2:
-        y_pred = torch.softmax(y_logits, dim=1).argmax(dim=1)  # mutli-class
+    # A binary classifier can return either one logit or one per class.
+    # The labels in the plotted subset may not include every class.
+    if y_logits.ndim == 2 and y_logits.shape[1] > 1:
+        y_pred = y_logits.argmax(dim=1)
     else:
         y_pred = torch.round(torch.sigmoid(y_logits))  # binary
 
